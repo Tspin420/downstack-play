@@ -1,0 +1,11 @@
+game/.godot/
+game/eos_credentials.cfg
+game/export_credentials.cfg
+game/addons/downstack_eos/
+__pycache__/
+*.pyc
+*.log
+preferences.cfg
+*.tmp
+.DS_Store
+Thumbs.db

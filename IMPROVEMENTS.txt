@@ -1,0 +1,73 @@
+DOWNSTACK 0.9.2.1-fix2
+
+PLAY AND PUBLISH
+The Pages kit contains the playable browser export in docs/, editable Godot
+source in game/, build and test scripts in tools/, SETUP.md for the repository
+owner, and AGENTS.md for the next developer or ChatGPT session.
+The separate Windows download runs by extracting the whole folder and opening
+Downstack.exe. Existing Windows records and controls keep their original path.
+
+GRID AND GHOST
+The previous renderer used thin logical-coordinate strokes. At fractional
+scales some horizontal grid lines and ghost edges could fall between samples.
+The board now snaps each edge through the actual viewport and canvas transform.
+It draws all 21 horizontal and 11 vertical boundaries with filled strips that
+cover at least one output pixel. Every ghost cell has four visible colored
+edges and a light interior. Resizing a window redraws the field.
+
+MONITORS AND WINDOWS
+The Windows opening size fits within the current display's usable area.
+Small windows can shrink to 320 x 240. The game reflows the home screen and
+arranges boards into rows on portrait screens. Hold, the upcoming pieces,
+garbage and the bottom of the field retain their positions relative to the board.
+Controls get physically smaller as the available window shrinks.
+
+BROWSER EDITION
+The same Godot board simulation, game modes, art, audio, timing and input
+profiles power the web edition. A single-threaded WebAssembly export and
+relative asset URLs let it run under a GitHub Pages repository path.
+Browser players use a keyboard or supported controller.
+
+LOCAL SAVES
+The web game saves a Downstack-specific preferences file in the current
+browser profile using IndexedDB. Settings can export and import a .cfg backup,
+including the Windows preferences.cfg. Import validates recognized settings
+and preserves the faster Sprint record. A successful record replacement or
+import requests a browser filesystem sync.
+
+MULTIPLAYER
+Browser rooms use a ten-character code and PeerJS/WebRTC. The game host manages
+admission, players and match state. The browser bridge handles the connection
+handshake, peer IDs, disconnects and bounded packet queues. It reuses the
+existing game protocol and drops stale snapshots under backpressure.
+The default uses PeerJS Cloud for discovery and public STUN. SETUP.md explains
+how to use a personal broker and an optional TURN credential endpoint for
+networks that require a relay. Browser rooms and Windows EOS/LAN rooms are
+separate. Players on Windows can open the Pages site to join a browser room.
+
+EARLIER FIXES INCLUDED
+The build retains the floor-kick lock-delay fix, consistent T-spin scoring
+after vertical movement, safer Sprint record writes, board snapshot reuse,
+and bounded EOS connection/admission retries from community fix 1.
+
+VERIFICATION
+* Fourteen existing Godot suites passed 1,177 checks. Fifteen targeted Fix 1
+  regressions passed as well.
+* In actual Chromium rendering, a controlled partly filled field showed all
+  grid boundaries and all four edges of each ghost cell at 125% device scale.
+  Tested CSS viewport sizes were 320x240, 393x852, 800x600, 1280x720,
+  1920x1080, 1080x1920, 3440x1440 and 3840x2160. Four-player boards stayed
+  inside the viewport at each size in a separate 100% device-scale check.
+* A browser save test imported a Sprint time and keyboard profile, exported
+  the result, imported a slower time and retained the faster record on reload.
+* Two isolated Chrome clients used a local PeerServer, joined on the first
+  attempt, started a match and each received the other player's board.
+* The Windows executable loaded its EOS bridge and bundled configuration.
+  Two Windows processes started a LAN match and exchanged board snapshots.
+
+FIELD TESTS
+The public broker's WebSocket was blocked by the test environment. A live
+published Pages URL, online play across separate internet connections, a
+production TURN relay, and native internet EOS on two PCs remain unverified.
+Physical monitor models, gamepads and Safari/iPhone were not individually
+tested. SETUP.md includes the checks to perform after publishing.
